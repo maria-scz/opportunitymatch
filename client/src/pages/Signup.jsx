@@ -2,6 +2,17 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { API_URL } from '../config';
 
+/**
+ * Account creation.
+ *
+ * Chains two requests on purpose: /signup creates the account but does not
+ * open a session, so without the second call to /login the person would
+ * register and still be locked out of their own profile.
+ *
+ * The password length check here is for convenience only. The one that
+ * protects the database lives in the route handler.
+ */
+
 function Signup() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

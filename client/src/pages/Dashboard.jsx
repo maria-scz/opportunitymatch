@@ -2,6 +2,16 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { API_URL } from '../config';
 
+/**
+ * The opportunities you saved.
+ *
+ * Three different kinds of empty are kept apart on purpose: no local login
+ * sends you to the login page, a 401 means the server dropped the session
+ * while localStorage still claimed otherwise (which happens whenever Render
+ * restarts, since sessions live in memory), and a genuinely empty list says so
+ * and offers somewhere to go.
+ */
+
 function isExpired(deadline) {
   return new Date(deadline) < new Date();
 }

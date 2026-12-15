@@ -1,6 +1,17 @@
 import { useState } from 'react';
 import { API_URL } from '../config';
 
+/**
+ * Search, with a compatibility score per result.
+ *
+ * The matching engine is one request per opportunity, so they go out together
+ * through Promise.all instead of one after another. Scores only load for a
+ * logged-in student; without a session the list still works, just unscored.
+ *
+ * Results are sorted by score at render time rather than when they arrive,
+ * because the scores land after the list does.
+ */
+
 function Search() {
   const [field, setField] = useState('');
   const [location, setLocation] = useState('');

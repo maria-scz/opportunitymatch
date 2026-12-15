@@ -1,9 +1,26 @@
+/**
+ * Database connection and schema.
+ *
+ * Three tables: student, opportunity, and saved_opportunities, which links the
+ * other two. Opened once and shared by every route file.
+ *
+ * Dates are stored as ISO text ('2026-10-01'). In that format alphabetical and
+ * chronological order are the same, so SQLite can compare them with <= and
+ * sort them without a date type.
+ *
+ * On boot it seeds 12 real scholarships, but only if the table is empty:
+ * Render's free tier wipes the disk on every deploy, so without this the demo
+ * would come up with nothing in it.
+ */
 require('dotenv').config();
 const Database = require('better-sqlite3');
 
 const db = new Database('opportunitymatch.db');
 
-db.pragma('foreign_keys = ON')
+// SQLite ignores FOREIGN KEY constraints unless you turn them on, per
+// connection. Without this line they are documentation, not enforcement.
+db.pragma('foreign_keys = ON');
+
 
 
 db.exec(`

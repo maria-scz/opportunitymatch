@@ -1,3 +1,15 @@
+/**
+ * Navigation shown on every page.
+ *
+ * Which links appear depends on whether someone is logged in, and that can
+ * change without this component re-rendering on its own. Reading useLocation()
+ * subscribes it to route changes, which is exactly when the login state can
+ * have changed.
+ *
+ * Logging out hits the server first and only then clears localStorage: the
+ * real session is the server's, and clearing only the local flag would leave a
+ * valid cookie behind.
+ */
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { API_URL } from '../config';
 

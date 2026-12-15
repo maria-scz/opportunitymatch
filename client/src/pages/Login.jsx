@@ -2,6 +2,14 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { API_URL } from '../config';
 
+/**
+ * Log in, then go to the search page.
+ *
+ * Sends credentials: 'include' so the browser accepts and stores the session
+ * cookie. Lands on /search rather than the dashboard because a dashboard is
+ * empty until you have saved something.
+ */
+
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

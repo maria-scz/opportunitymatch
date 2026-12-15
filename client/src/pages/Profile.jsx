@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { API_URL } from '../config';
 
+/**
+ * The profile the matching engine reads.
+ *
+ * The fields with a fixed vocabulary are <select>, not free text, because the
+ * engine compares strings exactly: someone typing "Ciencias de la Computación"
+ * where the data says "CS" would score 0% with no error and no explanation.
+ */
+
 function Profile() {
   const [academicLevel, setAcademicLevel] = useState('');
   const [academicAverage, setAcademicAverage] = useState('');
