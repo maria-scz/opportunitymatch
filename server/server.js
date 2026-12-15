@@ -5,7 +5,7 @@ const session = require('express-session');
 
 const app = express();
 
-// TODO 1: register the cors middleware
+// register the cors middleware
 // Las cookies de sesión necesitan origin explícito + credentials (no se puede usar cors() a secas).
 const isProd = process.env.NODE_ENV === 'production' || !!process.env.RENDER;
 app.set('trust proxy', 1); // Render / Vercel están detrás de un proxy HTTPS
@@ -14,16 +14,10 @@ app.use(cors({
   credentials: true
 }));
 
-// TODO 2: register express.json() middleware
+// register express.json() middleware
 app.use(express.json());
 
-// TODO 3: register session middleware — express-session as a function call:
-// session({
-//   secret: process.env.SESSION_SECRET,
-//   resave: false,
-//   saveUninitialized: false
-// })
-// pass that whole object into app.use(...)
+// register session middleware 
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
@@ -37,13 +31,13 @@ app.use(session({
 })
 );
 
-// TODO 4: mount your students route file
+// students route file
 app.use('/students', require('./routes/students'));
 app.use('/opportunities', require('./routes/opportunities'));
 app.use('/saved-opportunities', require('./routes/savedOpportunities'));
 
 const PORT = process.env.PORT || 3000;
-// TODO 5: app.listen with a console.log, same pattern as the practice server
+// app.listen
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
   });

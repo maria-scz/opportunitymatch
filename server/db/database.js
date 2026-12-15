@@ -68,5 +68,4 @@ if (count.total === 0) {
   console.log('Base de datos sembrada con 12 oportunidades reales.');
 }
 
-// TODO 6: export db so your route files can use it later
 module.exports = db
