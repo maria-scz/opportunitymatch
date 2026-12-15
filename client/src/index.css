@@ -1,14 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&display=swap');
 
 :root {
-  --bg: #141412;
-  --surface: #1e1e1a;
-  --ink: #f0efe4;
-  --muted: #9d9c8e;
-  --line: #34332c;
-  --butter: #e9e7a4;
-  --blue: #7f92f2;
-  --danger: #f09076;
+  --bg: #eef0f8;       /* lavanda muy clara, fondo de página */
+  --surface: #ffffff;  /* tarjetas y paneles */
+  --ink: #2b3350;      /* texto principal */
+  --muted: #576490;    /* dusty grape, texto secundario */
+  --line: #c9cad9;     /* pale slate, bordes */
+  --accent: #576490;   /* dusty grape, acción principal */
+  --accent-2: #7796cb; /* wisteria, interacción */
+  --accent-soft: #d1d2f9; /* periwinkle, fondos suaves */
+  --danger: #b4546a;
 }
 
 * {
@@ -31,7 +32,8 @@ body {
   align-items: baseline;
   gap: 24px;
   padding: 18px 28px;
-  border-bottom: 2px solid var(--butter);
+  background: var(--surface);
+  border-bottom: 2px solid var(--accent);
   flex-wrap: wrap;
 }
 
@@ -40,7 +42,7 @@ body {
   font-size: 1.4rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--butter);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -60,7 +62,23 @@ body {
 }
 
 .nav a:hover {
-  color: var(--butter);
+  color: var(--accent-2);
+}
+
+.nav-logout {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.nav-logout:hover {
+  background: transparent;
+  color: var(--accent-2);
 }
 
 /* ---------- page shell ---------- */
@@ -71,13 +89,17 @@ body {
   padding: 44px 28px 96px;
 }
 
+.page-form {
+  max-width: 460px;
+}
+
 h1 {
   font-family: 'Anton', sans-serif;
   font-size: clamp(2.6rem, 7vw, 4.4rem);
   line-height: 0.95;
   letter-spacing: 0.01em;
   text-transform: uppercase;
-  color: var(--butter);
+  color: var(--accent);
   margin: 0 0 18px;
 }
 
@@ -86,6 +108,7 @@ h2 {
   font-size: 1.6rem;
   letter-spacing: 0.03em;
   text-transform: uppercase;
+  color: var(--accent);
   margin: 0 0 20px;
 }
 
@@ -114,8 +137,30 @@ form {
   flex-direction: column;
 }
 
-.page-form {
-  max-width: 460px;
+.form-stack input,
+.form-stack select,
+.form-stack button {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 26px 28px;
+}
+
+.form-grid input,
+.form-grid select {
+  width: 100%;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
 }
 
 input,
@@ -136,25 +181,24 @@ input::placeholder {
 
 input:focus,
 select:focus {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--accent-2);
   outline-offset: 0;
   border-color: transparent;
 }
 
 button {
   padding: 11px 20px;
-  background: var(--butter);
+  background: var(--accent);
   border: none;
   border-radius: 4px;
-  color: #141412;
+  color: #ffffff;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
 button:hover {
-  background: var(--blue);
-  color: var(--ink);
+  background: var(--accent-2);
 }
 
 .btn-ghost {
@@ -164,9 +208,8 @@ button:hover {
 }
 
 .btn-ghost:hover {
-  background: transparent;
-  border-color: var(--butter);
-  color: var(--butter);
+  background: var(--accent-soft);
+  color: var(--ink);
 }
 
 /* ---------- cards ---------- */
@@ -194,10 +237,11 @@ button:hover {
 .pill {
   display: inline-block;
   padding: 2px 10px;
-  border: 1px solid var(--blue);
+  background: var(--accent-soft);
   border-radius: 999px;
-  color: var(--blue);
+  color: var(--ink);
   font-size: 0.8rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -207,54 +251,17 @@ button:hover {
   margin: 0 0 14px;
 }
 
-a {
-  color: var(--blue);
-}
-
-.nav-logout {
-  background: transparent;
-  border: none;
-  padding: 0;
-  color: var(--ink);
-  font: inherit;
-  font-weight: 500;
-  font-size: 0.95rem;
-  cursor: pointer;
-}
-
-.nav-logout:hover {
-  background: transparent;
-  color: var(--butter);
-}
-
 .actions {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
 }
 
-.form-stack input,
-.form-stack select,
-.form-stack button {
-  flex: 0 0 auto;
-  width: 100%;
+a {
+  color: var(--accent-2);
 }
 
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 26px 28px;
-}
-
-.form-grid input,
-.form-grid select {
-  width: 100%;
-}
-
-.form-grid .full {
-  grid-column: 1 / -1;
+.pill-warn {
+  background: #f6dfe4;
+  color: #7a2f3e;
 }
