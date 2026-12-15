@@ -1,49 +1,61 @@
 import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { API_URL } from '../config';
 
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const navigate = useNavigate();
 
   async function handleLogin(e) {
     e.preventDefault();
     setError('');
 
-    // TODO 1: POST to http://localhost:3000/students/login with email + password
-    // in the body — same fetch shape as Day 2's practice POST, two awaits
     const response = await fetch(`${API_URL}/students/login`, {
-        method: 'POST',
-        credentials: 'include', // manda/recibe la cookie de sesión
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ email, password })
-      });
-  
-      const data = await response.json();
+      method: 'POST',
+      credentials: 'include', // sends and receives the session cookie
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
 
-    // TODO 2: if response.ok is false, setError('Invalid email or password') and return
-    // (response.ok is true for any 2xx status, false for 401/400/etc — a quick way
-    // to check success without checking the exact status code yourself)
+    const data = await response.json();
+
     if (!response.ok) {
-        setError('Invalid email or password');
-        return;
-      }
+      setError('Correo o contraseña incorrectos');
+      return;
+    }
 
-    // TODO 3: otherwise, save data.id to localStorage:
-    // localStorage.setItem('studentId', data.id)
     localStorage.setItem('studentId', data.id);
+    navigate('/search');
   }
 
   return (
-    <form onSubmit={handleLogin}>
-      <h2>Log In</h2>
-      {error && <p>{error}</p>}
-      <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
-      <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" />
-      <button type="submit">Log In</button>
-    </form>
+    <div className="page page-form">
+      <h2>Entrar</h2>
+
+      {error && <p className="error">{error}</p>}
+
+      <form className="form-stack" onSubmit={handleLogin}>
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Correo"
+        />
+        <input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Contraseña"
+        />
+        <button type="submit">Entrar</button>
+      </form>
+
+      <p className="muted">
+        ¿No tienes cuenta? <Link to="/signup">Crear una</Link>
+      </p>
+    </div>
   );
 }
 
