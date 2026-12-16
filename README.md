@@ -20,6 +20,8 @@ get back the ones you actually have a shot at, ranked by how well they fit.
 - Save the ones you want and track them in your dashboard.
 - Accounts with hashed passwords and server-side sessions.
 
+![Search results sorted by match score, with Google STEP and Microsoft Explore at 90%](docs/screenshot.png)
+
 ## The matching engine ⚖️
 
 Each opportunity gets a weighted score against your profile:
